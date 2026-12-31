@@ -1,0 +1,50 @@
+<ion-card>
+  <ion-card-header>
+    <ion-card-title>Triángulo</ion-card-title>
+    <ion-card-subtitle>Perímetro (Triángulo Escaleno)</ion-card-subtitle>
+  </ion-card-header>
+
+  <ion-card-content>
+    <p>El perímetro de un triángulo escaleno es la suma de sus tres lados (P = a + b + c).</p>
+
+    <ion-img src="assets/triangulo.png" alt="Diagrama del triángulo"></ion-img>
+
+    <ion-item>
+      <ion-input
+        type="number"
+        label="Lado A (cm)"
+        label-placement="stacked"
+        [(ngModel)]="ladoA"
+        placeholder="Ej. 10"
+      ></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input
+        type="number"
+        label="Lado B (cm)"
+        label-placement="stacked"
+        [(ngModel)]="ladoB"
+        placeholder="Ej. 20"
+      ></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input
+        type="number"
+        label="Lado C (cm)"
+        label-placement="stacked"
+        [(ngModel)]="ladoC"
+        placeholder="Ej. 15"
+      ></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" class="ion-margin-top" (click)="calcular()">
+      Calcular el perímetro
+    </ion-button>
+
+    <p *ngIf="mostrarResultado && perimetro !== null" class="ion-margin-top">
+      El perímetro es {{ perimetro | number:'1.2-2' }} cm
+    </p>
+  </ion-card-content>
+</ion-card>
